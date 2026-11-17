@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+build/
+dist/
+archive_versions/
+*.zip
+*.log
+config.json
+QFlux转换器.lnk
+remote_*.ps1

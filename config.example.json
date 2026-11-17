@@ -1,0 +1,8 @@
+{
+  "qflux_dir": "C:\\Program Files\\TenFong\\QFLUX",
+  "exporter_script": "assets/qflux_export_cgns_with_fields.py",
+  "cfdpost_probe_cse": "assets/cfdpost_qflux_result_probe.cse",
+  "local_fluent_dir": "D:/Program Files/ANSYS Inc/v252/fluent",
+  "local_cfdpost_dir": "D:/Program Files/ANSYS Inc/v252/CFD-Post",
+  "fluent_cores": 4
+}

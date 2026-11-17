@@ -1,0 +1,5 @@
+QFlux CFD-Post Bridge
+Version: 1.5.0
+Date: 2026-11-11
+UI: Tkinter 8.6
+Packaging: PyInstaller 6.21.0, Windows x64 onedir

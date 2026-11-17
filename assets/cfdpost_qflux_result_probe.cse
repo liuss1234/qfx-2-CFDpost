@@ -1,0 +1,42 @@
+COMMAND FILE:
+  CFX Post Version = 25.2
+END
+
+! print "QFLUX_CFDPOST_BEGIN\n";
+! eval {
+!   my $file = getValue("DATA READER", "Current Results File");
+!   print "CURRENT_RESULTS_FILE=$file\n";
+!   my $domains = getValue("All Domains", "Member List");
+!   print "ALL_DOMAINS=$domains\n";
+!   for my $variable ("Pressure", "Temperature", "Velocity", "Velocity Magnitude", "X Velocity", "Y Velocity", "Z Velocity") {
+!     my $present = objectExists($variable) ? "yes" : "no";
+!     print "VARIABLE[$variable]=$present\n";
+!   }
+!   my $variables = getChildren("DATA READER", "VARIABLE");
+!   print "VARIABLES=$variables\n";
+!   my $cases = getChildren("DATA READER", "CASE");
+!   print "CASE_CHILDREN=$cases\n";
+!   for my $domain (split(/\s*,\s*/, $domains)) {
+!     for my $variable ("Pressure", "Temperature", "Velocity Magnitude") {
+!       next unless objectExists($variable);
+!       for my $operation ("minVal", "maxVal", "ave") {
+!         eval {
+!           my ($value, $units) = evaluate("$operation($variable)\@$domain");
+!           print "FIELD[$variable][$domain][$operation]=$value UNITS=$units\n";
+!         };
+!         if ($@) {
+!           print "FIELD_ERROR[$variable][$domain][$operation]=$@\n";
+!         }
+!       }
+!     }
+!   }
+!   for my $case (split(/\s*,\s*/, $cases)) {
+!     my $case_name = getObjectName($case);
+!     my $boundaries = getChildren($case_name, "BOUNDARY");
+!     print "CASE_BOUNDARY_CHILDREN[$case_name]=$boundaries\n";
+!   }
+! };
+! if ($@) {
+!   print "QFLUX_CFDPOST_ERROR=$@\n";
+! }
+! print "QFLUX_CFDPOST_END\n";
