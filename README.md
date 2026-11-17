@@ -1,7 +1,5 @@
 # QFlux → CFD-Post 转换小程序
 
-![界面预览](app_preview.png)
-
 ## 源码运行
 
 运行环境为 Windows、Python 3.11 和 Tkinter，不依赖第三方 Python 运行库。
